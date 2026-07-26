@@ -143,7 +143,7 @@
     "works": {
       "section_title": "Projetos em destaque",
       "section_eyebrow": "Projetos selecionados",
-      "section_meta": "Selecionados · 2023 — presente",
+      "section_meta": "7 projetos · evidências públicas e contexto",
       "read_more": "Ver detalhes",
       "status": {
         "production": "Em produção",
@@ -155,8 +155,8 @@
         {
           "title": "Água Viva OOP",
           "code": "agua-viva-oop",
-          "kind": "Backend logístico com otimização de rotas (CVRPTW). Produto em desenvolvimento — código privado; ambiente de demonstração pública no roadmap.",
-          "stack": "Backend orientado a objetos · banco relacional com migrations · solver externo · CI/CD com paridade local",
+          "kind": "Produto logístico com otimização de rotas (CVRPTW). O código atual é privado; o repositório público registra a fundação anterior em Next.js e PostgreSQL.",
+          "stack": "Java 25 · PostgreSQL · Python/OR-Tools · OpenAPI · CI/CD",
           "status": "personal",
           "year": 2026,
           "bullets": [
@@ -165,66 +165,166 @@
             "Migrations idempotentes como fonte única do schema; API stateless com idempotência por canal+chave.",
             "Contrato OpenAPI como fonte de verdade, com gates anti-drift e mutation testing no domínio.",
             "Segredos via arquivo, roles de banco com menor privilégio e startup fail-fast em produção."
+          ],
+          "source": "Produto atual privado · protótipo público relacionado",
+          "links": [
+            {
+              "label": "Protótipo público no GitHub",
+              "url": "https://github.com/jotavsevla/aguaVIVA"
+            },
+            {
+              "label": "Demo do protótipo",
+              "url": "https://agua-viva.vercel.app"
+            }
           ]
         },
         {
-          "title": "Metaheurísticas para Christofides",
+          "title": "CVRP Solver — Metaheurísticas",
           "code": "tec_heuristica",
-          "kind": "Estudo comparativo de metaheurísticas em variante do Christofides.",
-          "stack": "Heurísticas · grafos · análise empírica",
+          "kind": "Solver acadêmico para o problema de roteamento de veículos capacitado, avaliado nas instâncias CMT01–CMT14 de Christofides.",
+          "stack": "C++17 · CMake · Physarum · Algoritmo Genético · Tabu Search",
           "status": "academic",
           "year": 2025,
           "bullets": [
-            "ACO, Physarum, Tabu Search e Algoritmo Genético implementados from-scratch.",
-            "Estratégia híbrida combinando técnicas em instâncias mais difíceis.",
-            "Análise comparativa entre qualidade da solução e tempo de execução."
+            "Physarum, Algoritmo Genético, busca local e Tabu Search implementados em branches evolutivas.",
+            "Validação de capacidade, completude de clientes e retorno ao depósito.",
+            "Comparação entre qualidade da solução, robustez e tempo de execução."
+          ],
+          "source": "Código e documentação públicos",
+          "links": [
+            {
+              "label": "Repositório CVRP Solver",
+              "url": "https://github.com/jotavsevla/tec_heuristica"
+            }
           ]
         },
         {
           "title": "Algoritmos & Estruturas de Dados",
           "code": "algoritmos_e_estrutura_de_dados_em_C",
-          "kind": "Implementação from-scratch das estruturas e algoritmos clássicos.",
-          "stack": "Estruturas de dados · algoritmos · análise de complexidade",
+          "kind": "Laboratório em C sobre estruturas encadeadas, TADs, backtracking, paralelismo, mochila e tabelas hash.",
+          "stack": "C · ponteiros · pthreads · bitmasks · estruturas de dados",
           "status": "personal",
           "year": 2024,
           "bullets": [
-            "Tabelas hash, árvores, listas encadeadas, busca e ordenação.",
-            "Estudo de heurísticas aplicadas a problemas de otimização."
+            "Listas simples e circulares duplamente ligadas, além de TAD para polinômios.",
+            "Exact Cover com bitmasks e threads; problema da mochila por busca recursiva.",
+            "Tabelas hash com endereçamento interno, desvio sucessivo e encadeamento separado."
+          ],
+          "source": "Código e documentação públicos",
+          "links": [
+            {
+              "label": "Repositório de algoritmos em C",
+              "url": "https://github.com/jotavsevla/algoritmos_e_estrutura_de_dados_em_C"
+            }
           ]
         },
         {
           "title": "OSA — Sistemas de Arquivos",
           "code": "OSA-projects",
-          "kind": "Do byte ao índice: serialização, empacotamento, Árvore B e motor de busca.",
-          "stack": "Estruturas em disco · serialização · indexação · I/O",
+          "kind": "Hub acadêmico auditado que correlaciona seis repositórios: packing, arquivo binário, BST, Árvore B e índice invertido.",
+          "stack": "C++ · serialização · packing · Árvore B · recuperação de informação",
           "status": "academic",
           "year": 2024,
           "bullets": [
-            "Serialização de registros com buffer e empacotamento (packing fixo e delimitadores).",
-            "Indexação com Árvore B de ordem configurável.",
-            "Motor de busca com índice invertido + índice primário."
+            "TP I/II: registros de tamanho fixo e variável por delimitadores ou descritores.",
+            "LAB04: arquivo binário com índice id → offset em BST; LAB06/LAB07: iterações de Árvore B.",
+            "LAB05: motor de busca com índice invertido + índice primário, corrigindo a descrição histórica do módulo."
+          ],
+          "source": "Hub público + seis módulos vinculados",
+          "links": [
+            {
+              "label": "Hub OSA",
+              "url": "https://github.com/jotavsevla/OSA-projects"
+            },
+            {
+              "label": "TP I · Packing fixo",
+              "url": "https://github.com/jotavsevla/tpI_osa"
+            },
+            {
+              "label": "TP II · Packing variável",
+              "url": "https://github.com/jotavsevla/tpII_osa"
+            },
+            {
+              "label": "LAB04 · Arquivo + BST",
+              "url": "https://github.com/jotavsevla/LAB04_osa"
+            },
+            {
+              "label": "LAB05 · Motor de busca",
+              "url": "https://github.com/jotavsevla/LAB05_osa"
+            },
+            {
+              "label": "LAB06 · Árvore B",
+              "url": "https://github.com/jotavsevla/LAB06_osa"
+            },
+            {
+              "label": "LAB07 · Árvore B (iteração)",
+              "url": "https://github.com/jotavsevla/LAB07_osa"
+            }
           ]
         },
         {
           "title": "TBO — Busca e Ordenação",
           "code": "tbo",
-          "kind": "KMP, mergesort, busca binária, hash e mapeamento direto.",
-          "stack": "Algoritmos clássicos · análise de tempo e memória",
+          "kind": "Coleção aplicada de busca e ordenação: catálogo de cinemas, dicionário com corretor e análise experimental de sorts.",
+          "stack": "C++ · KMP · Levenshtein · árvore rubro-negra · hash",
           "status": "academic",
           "year": 2024,
           "bullets": [
-            "Projetos aplicados: gerenciador de cinemas e busca em dicionário com corretor ortográfico.",
-            "Comparação empírica de algoritmos de ordenação (tempo e memória)."
+            "Filtros combinados de filmes e cinemas com árvore rubro-negra e tabela hash.",
+            "Busca KMP com wildcard e sugestões por distância de Levenshtein.",
+            "Comparação de Insertion Sort e Selection Sort por acessos à memória."
+          ],
+          "source": "Código e documentação públicos",
+          "links": [
+            {
+              "label": "Repositório TBO",
+              "url": "https://github.com/jotavsevla/tbo"
+            }
+          ]
+        },
+        {
+          "title": "Retinopatia Diabética — IC",
+          "code": "projetoIC",
+          "kind": "Iniciação científica para classificação binária de retinopatia diabética em imagens de retina.",
+          "stack": "Python · TensorFlow/Keras · ResNet50 · OpenCV · scikit-learn",
+          "status": "academic",
+          "year": 2025,
+          "bullets": [
+            "Baseline MLP sobre atributos de cor, intensidade e contraste.",
+            "CNN com transfer learning em ResNet50, fine-tuning e data augmentation.",
+            "Avaliação por matriz de confusão, ROC, precisão, recall, F1 e AUC."
+          ],
+          "source": "Notebook, dependências e documentação públicos",
+          "links": [
+            {
+              "label": "Repositório da iniciação científica",
+              "url": "https://github.com/jotavsevla/projetoIC"
+            }
           ]
         },
         {
           "title": "Portfólio",
           "code": "jotavsevla-portfolio",
-          "kind": "Site editorial sobre minha forma de trabalhar com backend.",
-          "stack": "Frontend editorial · sistema de design próprio · i18n",
+          "kind": "Site editorial bilíngue que transforma experiência, projetos e decisões de engenharia em evidências navegáveis.",
+          "stack": "React 19 · TypeScript · Vite · i18n · Playwright",
           "status": "open_source",
           "year": 2026,
-          "bullets": []
+          "bullets": [
+            "Conteúdo em português e inglês com fonte tipada.",
+            "Sistema visual próprio, responsivo e compatível com redução de movimento.",
+            "Metadados sociais, dados estruturados e catálogo documental dos repositórios."
+          ],
+          "source": "Código público · site publicado",
+          "links": [
+            {
+              "label": "Código do portfólio",
+              "url": "https://github.com/jotavsevla/jotavsevla-portfolio"
+            },
+            {
+              "label": "Abrir site",
+              "url": "https://portfolio.jvapa.com.br"
+            }
+          ]
         }
       ]
     },
@@ -385,11 +485,12 @@
       "colophon": "Composição em Inter Tight e JetBrains Mono. Construído com React e Vite."
     },
     "drawer": {
-      "view_repo": "Ver no GitHub",
       "close": "Fechar",
       "label_stack": "Stack",
-      "label_repo": "Repositório",
-      "label_year": "Ano"
+      "label_source": "Evidência",
+      "label_year": "Ano",
+      "label_highlights": "O que este projeto demonstra",
+      "label_links": "Código, documentação e demos"
     }
   }
 }

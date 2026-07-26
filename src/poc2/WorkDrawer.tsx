@@ -1,38 +1,35 @@
-import { useEffect } from 'react';
-import { profileData } from '../data/profile';
+import { useEffect, useRef } from 'react';
+import type { Poc2WorkItem } from '../i18n/types';
 
-export interface WorkItem {
-  title: string;
-  code: string;
-  kind: string;
-  stack: string;
-  year: number;
-}
+export type WorkItem = Poc2WorkItem;
 
 interface WorkDrawerProps {
   work: WorkItem | null;
   onClose: () => void;
-  // copy
-  labelView: string;
   labelClose: string;
   labelStack: string;
-  labelRepo: string;
+  labelSource: string;
   labelYear: string;
+  labelHighlights: string;
+  labelLinks: string;
 }
 
 export function WorkDrawer({
   work,
   onClose,
-  labelView,
   labelClose,
   labelStack,
-  labelRepo,
+  labelSource,
   labelYear,
+  labelHighlights,
+  labelLinks,
 }: WorkDrawerProps) {
   const open = work !== null;
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
+    closeButtonRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
@@ -59,6 +56,7 @@ export function WorkDrawer({
             <header className="work-drawer__head">
               <span className="work-drawer__num">{work.year}</span>
               <button
+                ref={closeButtonRef}
                 type="button"
                 className="work-drawer__close"
                 onClick={onClose}
@@ -80,10 +78,8 @@ export function WorkDrawer({
                 <dd>{work.stack}</dd>
               </div>
               <div>
-                <dt>{labelRepo}</dt>
-                <dd>
-                  <code>{work.code}</code>
-                </dd>
+                <dt>{labelSource}</dt>
+                <dd>{work.source}</dd>
               </div>
               <div>
                 <dt>{labelYear}</dt>
@@ -91,20 +87,31 @@ export function WorkDrawer({
               </div>
             </dl>
 
-            {/* NOTA (2026-07): repos privados (ex.: agua-viva-oop, produto) fazem
-                este CTA cair em 404 no GitHub. Ideia registrada para o futuro:
-                mapear codigos privados para uma URL de preview/demo (hardcoded ou
-                rota filtrada que so lista sistemas privados) e apontar o CTA para
-                la em vez do repositorio. Decidimos nao gastar tempo com essa
-                logica agora; o texto do card ja avisa que o codigo e privado. */}
-            <a
-              className="work-drawer__cta"
-              href={`https://github.com/${profileData.githubUsername}/${work.code}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {labelView} <span aria-hidden="true">↗</span>
-            </a>
+            {work.bullets.length > 0 ? (
+              <section className="work-drawer__section" aria-labelledby="work-drawer-highlights">
+                <h3 id="work-drawer-highlights">{labelHighlights}</h3>
+                <ul className="work-drawer__highlights">
+                  {work.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+                </ul>
+              </section>
+            ) : null}
+
+            <section className="work-drawer__section" aria-labelledby="work-drawer-links">
+              <h3 id="work-drawer-links">{labelLinks}</h3>
+              <div className="work-drawer__links">
+                {work.links.map((link, index) => (
+                  <a
+                    className={index === 0 ? 'work-drawer__cta' : 'work-drawer__cta work-drawer__cta--secondary'}
+                    href={link.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    key={link.url}
+                  >
+                    {link.label} <span aria-hidden="true">↗</span>
+                  </a>
+                ))}
+              </div>
+            </section>
           </>
         )}
       </aside>

@@ -143,7 +143,7 @@
     "works": {
       "section_title": "Selected Works",
       "section_eyebrow": "Selected projects",
-      "section_meta": "Selected · 2023 — present",
+      "section_meta": "7 projects · public evidence and context",
       "read_more": "Details",
       "status": {
         "production": "In production",
@@ -155,8 +155,8 @@
         {
           "title": "Água Viva OOP",
           "code": "agua-viva-oop",
-          "kind": "Logistics backend with route optimization (CVRPTW). Product in development — private code; public demo environment on the roadmap.",
-          "stack": "OOP backend · relational store with migrations · external solver · CI/CD with local parity",
+          "kind": "Logistics product with route optimization (CVRPTW). The current code is private; the public repository documents its earlier Next.js and PostgreSQL foundation.",
+          "stack": "Java 25 · PostgreSQL · Python/OR-Tools · OpenAPI · CI/CD",
           "status": "personal",
           "year": 2026,
           "bullets": [
@@ -165,66 +165,166 @@
             "Idempotent migrations as the schema's single source of truth; stateless API with per-channel idempotency keys.",
             "OpenAPI contract as the source of truth, with anti-drift gates and mutation testing on the domain.",
             "File-based secrets, least-privilege database roles and fail-fast startup in production."
+          ],
+          "source": "Current product is private · related public prototype",
+          "links": [
+            {
+              "label": "Public prototype on GitHub",
+              "url": "https://github.com/jotavsevla/aguaVIVA"
+            },
+            {
+              "label": "Prototype demo",
+              "url": "https://agua-viva.vercel.app"
+            }
           ]
         },
         {
-          "title": "Metaheuristics for Christofides",
+          "title": "CVRP Solver — Metaheuristics",
           "code": "tec_heuristica",
-          "kind": "Comparative study of metaheuristics on a Christofides variant.",
-          "stack": "Heuristics · graphs · empirical analysis",
+          "kind": "Academic solver for the Capacitated Vehicle Routing Problem, evaluated on Christofides CMT01–CMT14 instances.",
+          "stack": "C++17 · CMake · Physarum · Genetic Algorithm · Tabu Search",
           "status": "academic",
           "year": 2025,
           "bullets": [
-            "ACO, Physarum, Tabu Search and Genetic implemented from scratch.",
-            "Hybrid strategy combining techniques on the hardest instances.",
-            "Comparative analysis: solution quality vs. wall-clock time."
+            "Physarum, Genetic Algorithm, local search and Tabu Search implemented across evolutionary branches.",
+            "Validation of vehicle capacity, customer completeness and depot return.",
+            "Comparison of solution quality, robustness and execution time."
+          ],
+          "source": "Public code and documentation",
+          "links": [
+            {
+              "label": "CVRP Solver repository",
+              "url": "https://github.com/jotavsevla/tec_heuristica"
+            }
           ]
         },
         {
           "title": "Algorithms & Data Structures",
           "code": "algoritmos_e_estrutura_de_dados_em_C",
-          "kind": "From-scratch implementation of classical structures and algorithms.",
-          "stack": "Data structures · algorithms · complexity analysis",
+          "kind": "C laboratory covering linked structures, ADTs, backtracking, parallelism, knapsack and hash tables.",
+          "stack": "C · pointers · pthreads · bitmasks · data structures",
           "status": "personal",
           "year": 2024,
           "bullets": [
-            "Hash tables, trees, linked lists, classical search and sort.",
-            "Study of heuristics applied to optimization problems."
+            "Singly and doubly circular linked lists, plus a polynomial ADT.",
+            "Exact Cover with bitmasks and threads; recursive knapsack search.",
+            "Hash tables with internal addressing, successive displacement and separate chaining."
+          ],
+          "source": "Public code and documentation",
+          "links": [
+            {
+              "label": "C algorithms repository",
+              "url": "https://github.com/jotavsevla/algoritmos_e_estrutura_de_dados_em_C"
+            }
           ]
         },
         {
           "title": "OSA — File Systems",
           "code": "OSA-projects",
-          "kind": "From byte to index: serialization, packing, B-Tree and a search engine.",
-          "stack": "On-disk structures · serialization · indexing · I/O",
+          "kind": "Audited academic hub connecting six repositories: packing, binary files, BST, B-Tree and inverted indexing.",
+          "stack": "C++ · serialization · packing · B-Tree · information retrieval",
           "status": "academic",
           "year": 2024,
           "bullets": [
-            "Record serialization with buffers and packing (fixed-length and delimited).",
-            "Indexing with a B-Tree of configurable order.",
-            "Search engine with inverted index + primary index."
+            "TP I/II: fixed-length and variable records using delimiters or descriptors.",
+            "LAB04: binary file with an id → offset BST; LAB06/LAB07: B-Tree iterations.",
+            "LAB05: search engine with inverted + primary indexes, correcting the module's historical description."
+          ],
+          "source": "Public hub + six linked modules",
+          "links": [
+            {
+              "label": "OSA hub",
+              "url": "https://github.com/jotavsevla/OSA-projects"
+            },
+            {
+              "label": "TP I · Fixed packing",
+              "url": "https://github.com/jotavsevla/tpI_osa"
+            },
+            {
+              "label": "TP II · Variable packing",
+              "url": "https://github.com/jotavsevla/tpII_osa"
+            },
+            {
+              "label": "LAB04 · File + BST",
+              "url": "https://github.com/jotavsevla/LAB04_osa"
+            },
+            {
+              "label": "LAB05 · Search engine",
+              "url": "https://github.com/jotavsevla/LAB05_osa"
+            },
+            {
+              "label": "LAB06 · B-Tree",
+              "url": "https://github.com/jotavsevla/LAB06_osa"
+            },
+            {
+              "label": "LAB07 · B-Tree iteration",
+              "url": "https://github.com/jotavsevla/LAB07_osa"
+            }
           ]
         },
         {
           "title": "TBO — Search & Sort",
           "code": "tbo",
-          "kind": "KMP, mergesort, binary search, hash and direct mapping.",
-          "stack": "Classical algorithms · time/space analysis",
+          "kind": "Applied search and sorting collection: cinema catalog, spell-checking dictionary and experimental sort analysis.",
+          "stack": "C++ · KMP · Levenshtein · red-black tree · hashing",
           "status": "academic",
           "year": 2024,
           "bullets": [
-            "Applied projects: a cinema manager and dictionary search with a spell checker.",
-            "Empirical comparison of sorting algorithms (time and memory)."
+            "Combined movie and cinema filters using a red-black tree and hash table.",
+            "Wildcard KMP search and suggestions based on Levenshtein distance.",
+            "Insertion Sort and Selection Sort compared by memory accesses."
+          ],
+          "source": "Public code and documentation",
+          "links": [
+            {
+              "label": "TBO repository",
+              "url": "https://github.com/jotavsevla/tbo"
+            }
+          ]
+        },
+        {
+          "title": "Diabetic Retinopathy — Research",
+          "code": "projetoIC",
+          "kind": "Undergraduate research project for binary classification of diabetic retinopathy in retinal images.",
+          "stack": "Python · TensorFlow/Keras · ResNet50 · OpenCV · scikit-learn",
+          "status": "academic",
+          "year": 2025,
+          "bullets": [
+            "MLP baseline using color, intensity and contrast features.",
+            "Transfer-learning CNN with ResNet50, fine-tuning and data augmentation.",
+            "Evaluation through confusion matrix, ROC, precision, recall, F1 and AUC."
+          ],
+          "source": "Public notebook, dependencies and documentation",
+          "links": [
+            {
+              "label": "Undergraduate research repository",
+              "url": "https://github.com/jotavsevla/projetoIC"
+            }
           ]
         },
         {
           "title": "Portfolio",
           "code": "jotavsevla-portfolio",
-          "kind": "Editorial site about how I work with backend.",
-          "stack": "Editorial frontend · in-house design system · i18n",
+          "kind": "Bilingual editorial site turning experience, projects and engineering decisions into navigable evidence.",
+          "stack": "React 19 · TypeScript · Vite · i18n · Playwright",
           "status": "open_source",
           "year": 2026,
-          "bullets": []
+          "bullets": [
+            "Portuguese and English content backed by a typed source.",
+            "Custom responsive visual system with reduced-motion support.",
+            "Social metadata, structured data and a documented repository catalog."
+          ],
+          "source": "Public code · live website",
+          "links": [
+            {
+              "label": "Portfolio source code",
+              "url": "https://github.com/jotavsevla/jotavsevla-portfolio"
+            },
+            {
+              "label": "Open website",
+              "url": "https://portfolio.jvapa.com.br"
+            }
+          ]
         }
       ]
     },
@@ -385,11 +485,12 @@
       "colophon": "Set in Inter Tight and JetBrains Mono. Built with React and Vite."
     },
     "drawer": {
-      "view_repo": "View on GitHub",
       "close": "Close",
       "label_stack": "Stack",
-      "label_repo": "Repository",
-      "label_year": "Year"
+      "label_source": "Evidence",
+      "label_year": "Year",
+      "label_highlights": "What this project demonstrates",
+      "label_links": "Code, documentation and demos"
     }
   }
 }

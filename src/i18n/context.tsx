@@ -59,6 +59,8 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
+// The provider and its companion hook intentionally share this context module.
+// eslint-disable-next-line react-refresh/only-export-components
 export function useLanguage(): LanguageContextValue {
   const ctx = useContext(LanguageContext);
   if (!ctx) throw new Error('useLanguage must be used within LanguageProvider');

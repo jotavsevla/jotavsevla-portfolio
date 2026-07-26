@@ -204,15 +204,13 @@ export function Poc2App() {
           {t.works.items.map((w) => {
             const statusLabel = t.works.status[w.status as keyof typeof t.works.status] ?? w.status;
             return (
-              <button
-                type="button"
+              <article
                 className="poc2-case"
                 key={w.code}
-                onClick={() => setOpenWork(w)}
               >
                 <div className={`poc2-case__media poc2-case__media--${w.status}`}>
                   <span className="poc2-case__media-label">{statusLabel}</span>
-                  <span className="poc2-case__media-title">{w.title}</span>
+                  <h3 className="poc2-case__media-title">{w.title}</h3>
                 </div>
                 <div className="poc2-case__body">
                   <div className="poc2-case__meta">
@@ -220,11 +218,17 @@ export function Poc2App() {
                     <span>{w.stack.split('·')[0].trim()}</span>
                   </div>
                   <p className="poc2-case__positioning">{w.kind}</p>
-                  <span className="poc2-case__cta">
+                  <button
+                    type="button"
+                    className="poc2-case__cta"
+                    aria-haspopup="dialog"
+                    aria-label={`${t.works.read_more}: ${w.title}`}
+                    onClick={() => setOpenWork(w)}
+                  >
                     {t.works.read_more} <span aria-hidden="true">→</span>
-                  </span>
+                  </button>
                 </div>
-              </button>
+              </article>
             );
           })}
         </div>
@@ -367,11 +371,12 @@ export function Poc2App() {
       <WorkDrawer
         work={openWork}
         onClose={() => setOpenWork(null)}
-        labelView={t.drawer.view_repo}
         labelClose={t.drawer.close}
         labelStack={t.drawer.label_stack}
-        labelRepo={t.drawer.label_repo}
+        labelSource={t.drawer.label_source}
         labelYear={t.drawer.label_year}
+        labelHighlights={t.drawer.label_highlights}
+        labelLinks={t.drawer.label_links}
       />
     </div>
   );

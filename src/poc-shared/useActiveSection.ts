@@ -6,10 +6,14 @@ import { useEffect, useState } from 'react';
  */
 export function useActiveSection(ids: string[], rootMargin = '-40% 0px -55% 0px'): string {
   const [active, setActive] = useState<string>('');
+  const idsKey = ids.join('|');
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const els = idsKey
+      .split('|')
+      .map((id) => document.getElementById(id))
+      .filter(Boolean) as HTMLElement[];
     if (els.length === 0) return;
 
     const observer = new IntersectionObserver(
@@ -26,7 +30,7 @@ export function useActiveSection(ids: string[], rootMargin = '-40% 0px -55% 0px'
     els.forEach((el) => observer.observe(el));
 
     return () => observer.disconnect();
-  }, [ids.join('|'), rootMargin]);
+  }, [idsKey, rootMargin]);
 
   return active;
 }

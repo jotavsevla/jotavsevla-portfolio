@@ -8,6 +8,11 @@ export interface Poc2WorkItem {
   status: 'production' | 'academic' | 'personal' | 'open_source';
   year: number;
   bullets: string[];
+  source: string;
+  links: {
+    label: string;
+    url: string;
+  }[];
 }
 
 export interface Poc2StackGroup {
@@ -123,11 +128,12 @@ export interface Poc2Dict {
     colophon: string;
   };
   drawer: {
-    view_repo: string;
     close: string;
     label_stack: string;
-    label_repo: string;
+    label_source: string;
     label_year: string;
+    label_highlights: string;
+    label_links: string;
   };
 }
 

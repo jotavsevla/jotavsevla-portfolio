@@ -697,13 +697,11 @@
   flex-direction: column;
   border: 1px solid var(--line);
   background: var(--bg);
-  cursor: pointer;
   transition: background 220ms ease, transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1),
     box-shadow 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
   text-align: left;
   font-family: inherit;
   padding: 0;
-  appearance: none;
   position: relative;
   z-index: 1;
 }
@@ -715,7 +713,7 @@
   z-index: 2;
 }
 
-.poc2-case:focus-visible {
+.poc2-case:focus-within {
   transform: translateY(-4px);
   box-shadow: 0 12px 40px -18px rgba(12, 12, 12, 0.35);
 }
@@ -759,7 +757,7 @@
 }
 
 .poc2-case:hover .poc2-case__media::after,
-.poc2-case:focus-visible .poc2-case__media::after { opacity: 1; }
+.poc2-case:focus-within .poc2-case__media::after { opacity: 1; }
 
 .poc2-case__media > * { position: relative; z-index: 2; }
 
@@ -805,7 +803,7 @@
 }
 
 .poc2-case:hover .poc2-case__media-title,
-.poc2-case:focus-visible .poc2-case__media-title {
+.poc2-case:focus-within .poc2-case__media-title {
   color: var(--orange);
   transform: translateY(-4px);
 }
@@ -813,7 +811,7 @@
 /* Open-source card already uses orange as the background — flip
    the title to white on hover for legibility. */
 .poc2-case:hover .poc2-case__media--open_source .poc2-case__media-title,
-.poc2-case:focus-visible .poc2-case__media--open_source .poc2-case__media-title {
+.poc2-case:focus-within .poc2-case__media--open_source .poc2-case__media-title {
   color: #fff;
 }
 
@@ -844,14 +842,21 @@
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
   font-family: 'JetBrains Mono Variable', monospace;
   font-size: 0.74rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
   padding-top: 0.8rem;
   border-top: 1px solid var(--line-soft);
 }
+
+.poc2-case__cta:hover { color: var(--orange); }
 
 /* ── Trajectory ──────────────────────────────────────────────── */
 .poc2-traj {
@@ -1356,11 +1361,46 @@
   padding: 0.15rem 0.4rem;
 }
 
-/* .poc2 a { color: inherit } tem especificidade (0,1,1) e vencia a classe
-   sozinha (0,1,0), deixando o texto preto sobre fundo preto; o seletor
-   precisa do prefixo .poc2 para a cor declarada valer. */
+.work-drawer__section {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.work-drawer__section h3 {
+  font-family: 'JetBrains Mono Variable', monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.work-drawer__highlights {
+  display: grid;
+  border-top: 1px solid var(--line-soft);
+}
+
+.work-drawer__highlights li {
+  padding: 0.72rem 0 0.72rem 1.2rem;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  position: relative;
+}
+
+.work-drawer__highlights li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--orange);
+}
+
+.work-drawer__links {
+  display: grid;
+  gap: 0.65rem;
+}
+
 .poc2 .work-drawer__cta {
-  margin-top: auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1376,6 +1416,17 @@
 }
 
 .poc2 .work-drawer__cta:hover { background: var(--orange); color: var(--ink); }
+
+.poc2 .work-drawer__cta--secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.poc2 .work-drawer__cta--secondary:hover {
+  background: var(--orange-soft);
+  color: var(--ink);
+}
 
 /* ── Scroll progress bar (sticky top) ────────────────────────── */
 .poc2-progress {
